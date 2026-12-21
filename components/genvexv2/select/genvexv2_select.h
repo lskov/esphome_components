@@ -10,14 +10,13 @@ namespace genvexv2 {
 using modbus_controller::ModbusController;
 using modbus_controller::SensorItem;
 using modbus_controller::SensorValueType;
-using modbus_controller::ModbusRegisterType;
 
 class Genvexv2Select : public select::Select, public Component, public SensorItem {
 public:
   Genvexv2Select(uint16_t start_address, uint8_t offset, uint32_t bitmask, SensorValueType value_type, 
               int register_count, uint8_t skip_updates, bool force_new_range)
       : select::Select(), Component(), SensorItem() {
-    this->register_type = ModbusRegisterType::HOLDING;
+    this->register_type = modbus::EntityType::HOLDING;
     this->start_address = start_address;
     this->offset = offset;
     this->bitmask = bitmask;
